@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Protótipo do site JSP Brasil</title>
+<meta name="claude:search" content="Protótipo navegável do novo site da JSP Brasil, com menu, páginas resumidas e mapa do site. A pessoa clica pelas páginas para avaliar estrutura, tamanho e estética. Visual azul e branco com ilustrações formadas por pérolas pretas de ARPRO. Também chamado de esqueleto, wireframe ou mockup do site.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#0066b3;--deep:#03406f;--ink:#0c151d;--sky:#bfe1f8;--line:#cfd8df;--mut:#4b5a66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,54px)}h2{font-size:clamp(25px,2.8vw,36px)}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:62ch}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+.band{padding-block:clamp(44px,6vw,84px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{background:#26333e}.btn.lt{background:#fff;color:var(--deep)}.btn.lt:hover{background:var(--sky)}
+canvas{display:block;width:100%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+
+<style>
+#bar{background:var(--ink);color:#fff;font-size:14px}
+#bar .w{display:flex;align-items:center;gap:6px 16px;min-height:46px;flex-wrap:wrap;padding-block:4px}
+#where{flex:1 1 260px}#bar b{font-weight:600}
+#bar a,#bar button{color:#fff;background:none;border:1px solid #61717e;border-radius:4px;min-height:36px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none}
+#bar a:hover,#bar button:hover{background:#26333e}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
+header>.w{display:flex;align-items:center;gap:20px;min-height:76px}
+.logo{font-weight:800;font-stretch:125%;font-size:28px;letter-spacing:-.01em;text-decoration:none;color:var(--blue);line-height:1;white-space:nowrap}
+.logo span{font-weight:500;font-size:15px;font-stretch:100%;letter-spacing:0;margin-left:6px;color:var(--ink)}
+#nav{display:flex;margin-left:auto;gap:2px;align-items:center}
+#nav>div>button{background:none;border:0;min-height:76px;padding:0 11px;font-size:16px;font-weight:500;border-bottom:3px solid transparent;border-top:3px solid transparent}
+#nav>div>button:hover,#nav button[aria-expanded=true],#nav .on>button{border-bottom-color:var(--blue)}
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #0c151d1f;padding-block:30px 36px}
+.open>.mega{display:block}
+.mega .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 32px}
+.mega a{display:block;text-decoration:none;padding:7px 0;font-size:16px}.mega a:hover{color:var(--blue);text-decoration:underline}
+.mega .top{font-weight:700;font-size:17px}.mega .gt{font-size:14px;color:var(--mut);margin-bottom:4px}
+.f2{font-size:13px;color:var(--mut);white-space:nowrap}
+#burger{display:none;margin-left:auto;width:48px;height:48px;background:none;border:0;padding:12px}
+#burger i{display:block;height:3px;background:var(--ink);margin:5px 0}
+@media(max-width:1200px){
+#burger{display:block}#nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:8px 18px 24px;max-height:calc(100vh - 76px);overflow:auto;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #0c151d1f}
+#nav.show{display:flex}#nav>div>button{width:100%;text-align:left;min-height:52px;border-top:0;border-bottom:1px solid var(--line);padding:0 2px}
+.mega{position:static;box-shadow:none;border:0;padding-block:10px 16px}.mega .w{padding-inline:8px;gap:12px}#nav .btn{margin-top:18px;justify-content:center}}
+</style>
+<div id="bar"><div class="w"><span id="where"></span><button id="prev">Anterior</button><button id="next">Próxima</button><a href="#mapa">Mapa do site</a></div></div>
+<header><div class="w"><a class="logo" href="#inicio">JSP<span>Brasil</span></a><button id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button><nav id="nav" aria-label="Principal"></nav></div></header>
+
+<style>
+.hero{background:var(--blue);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,60px);align-items:center;padding-block:clamp(32px,4.5vw,64px)}
+.hero p{font-size:clamp(17px,1.6vw,20px);margin:20px 0 28px}
+.hero.sky{background:var(--sky);color:var(--ink)}
+.hero.home .w{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:min(620px,72vh)}
+.cr{font-size:14px;margin-bottom:18px}.cr a{text-underline-offset:3px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:34px 24px;margin-top:34px}
+.tile{text-decoration:none;display:block}.tile .im{background:var(--sky);padding:16px 22px;margin-bottom:16px;transition:background .2s}
+.tile:hover .im{background:#8fcaf0}.tile:hover h3{text-decoration:underline;text-underline-offset:4px}
+.tile p{font-size:16px;color:var(--mut);margin-top:6px}
+.big{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-top:34px}
+.big>a{background:var(--sky);color:var(--ink);text-decoration:none;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.big>a:hover{background:#8fcaf0}.big .side{display:grid;gap:0;align-content:stretch}
+.big .side a{display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:16px 0;text-decoration:none}
+.big .side a:last-child{border-bottom:1px solid var(--line)}.big .side a:hover h3{color:var(--blue)}.big .side p{font-size:16px;color:var(--mut)}
+.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 40px;padding:26px 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows h3{font-size:22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px}
+.cols h3{margin-bottom:8px}
+.made{background:var(--ink);color:#fff}.made .w{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-block:24px}
+.made p{font-size:20px;font-weight:600}.made a{text-underline-offset:4px}
+.cta{background:var(--deep);color:#fff}.cta .w{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-block:clamp(36px,5vw,60px)}.cta p{margin-top:10px}
+.pale{background:#eef7fd}
+table{border-collapse:collapse;width:100%;margin-top:24px}th,td{text-align:left;border-top:1px solid var(--line);padding:13px 12px 13px 0;vertical-align:top}th{font-weight:600;width:42%}td{color:var(--mut)}
+.rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.rel a{border:1px solid var(--blue);color:var(--deep);border-radius:4px;padding:10px 16px;text-decoration:none;font-weight:500}.rel a:hover{background:var(--blue);color:#fff}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}form .full{grid-column:1/-1}
+label{font-weight:600;display:block;font-size:16px}input,select,textarea{display:block;width:100%;margin-top:6px;font:400 16px/1.4 Archivo,Arial,sans-serif;padding:12px;border:1px solid #7b8a96;border-radius:4px;background:#fff;color:var(--ink);min-height:48px}
+.note{font-size:14px;color:var(--mut)}
+.map{columns:3 290px;column-gap:44px;margin-top:36px}.map section{break-inside:avoid;margin-bottom:32px}.map a{display:flex;gap:10px;align-items:baseline;padding:6px 0;text-decoration:none;font-size:16px}.map a:hover{text-decoration:underline}
+.map .l1{font-weight:700;font-size:19px;border-bottom:2px solid var(--ink)}.map .l3{padding-left:20px}
+.map .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--blue);align-self:center}.map .d2{background:#fff;border:2px solid var(--blue)}
+.nums{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:26px}.nums b{display:block;font-size:56px;line-height:1;font-stretch:118%}.nums span{display:flex;align-items:center;gap:8px;margin-top:6px}.nums i{width:12px;height:12px;border-radius:50%;background:#fff}.nums .o{background:none;border:2px solid #fff}
+footer{background:var(--ink);color:#fff;padding-block:52px 32px;font-size:16px}
+footer .g{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:32px}footer .logo,footer .logo span{color:#fff}footer .g a:not(.logo){display:block;padding:5px 0;text-decoration:none}footer a:hover{text-decoration:underline!important}footer h3{font-size:16px;margin-bottom:8px}
+footer .note{color:#b4c0ca;margin-top:36px;border-top:1px solid #35434f;padding-top:20px;max-width:none}
+@media(max-width:760px){.hero .w,.hero.home .w,.big,.rows>div,form{grid-template-columns:minmax(0,1fr)}.hero.home .w{min-height:0}.hero.home h1+p{margin-bottom:22px}footer .g{grid-template-columns:1fr 1fr}footer .g>:first-child{grid-column:1/-1}}
+</style>
+<main id="main" tabindex="-1" style="outline:0"></main>
+<footer><div class="w"><div class="g" id="fg"></div><p class="note">Protótipo para aprovação de estrutura e estética. Textos resumidos, logotipo e imagens provisórios. As ilustrações serão substituídas por fotos reais da JSP.</p></div></footer>
+
+<script id="data">
+// p: caminho, t: título, m: nome no menu, f: fase (1 lançamento, 2 expansão), v: depende de validação da JSP, a: ilustração, k: modelo, d: resumo, s: seções
+const P=[
+{p:'',t:'Da pérola à peça: ARPRO, o EPP da JSP',m:'Início',f:1,a:'car',k:'home',d:'Tecnologia em polipropileno expandido para a indústria automotiva, a logística, a alimentação e novos mercados.',s:[['Abertura','Posicionamento da JSP como dona da tecnologia ARPRO.'],['Mercados','Automotivo em destaque, seguido dos demais.'],['Produtos','Matéria-prima, peças técnicas e produtos prontos.'],['Engenharia e sustentabilidade','Capacidade técnica e compromisso global.'],['A JSP','História e presença no mundo.']]},
+
+{p:'arpro',t:'ARPRO, o polipropileno expandido da JSP',m:'ARPRO',f:1,a:'bead',k:'hub',d:'A tecnologia própria que está na origem de tudo o que a JSP entrega: leve, resistente a impactos repetidos e reciclável.',s:[['Do material à aplicação','Como as pérolas são moldadas e viram peças, embalagens e componentes.'],['Para moldadores','Fornecimento de ARPRO como matéria-prima, com contato técnico próprio.'],['Onde está presente','Atalhos para automotivo, logística, alimentação e outros mercados.']]},
+{p:'arpro/o-que-e-epp',t:'O que é EPP',f:1,a:'bead',d:'Uma explicação simples do polipropileno expandido e do lugar do ARPRO nessa categoria.',s:[['O material','O que é uma espuma de células fechadas em pérolas.'],['Como é moldado','Da pérola ao formato final, em linguagem visual.'],['EPP e ARPRO','EPP é a categoria. ARPRO é a marca desenvolvida pela JSP.']]},
+{p:'arpro/propriedades',t:'Propriedades do ARPRO',f:1,v:1,a:'cube',d:'As características que fazem engenheiros escolherem o material, apresentadas por necessidade de projeto.',s:[['Absorção de impacto','Comportamento em impactos repetidos.'],['Leveza e estrutura','Relação entre peso e resistência.'],['Isolamento','Comportamento térmico e acústico.'],['Resistência','Contato com água, óleos e produtos químicos.']]},
+{p:'arpro/grades',t:'Grades de ARPRO',f:2,v:1,a:'bead',d:'As versões do material disponíveis no Brasil, organizadas por densidade, cor e uso.',s:[['Encontre o grade','Filtro por aplicação e característica.'],['Comparativo','Tabela com os dados fornecidos pela JSP.'],['Suporte de processo','Contato técnico para moldadores.']]},
+{p:'arpro/arpro-reciclado',t:'ARPRO com conteúdo reciclado',m:'ARPRO reciclado',f:2,v:1,a:'loop',d:'Os grades que reincorporam EPP pós-uso e onde podem ser aplicados.',s:[['Origem do reciclado','De onde vem o material e como é tratado.'],['Aplicações indicadas','Usos compatíveis com cada grade.'],['Comprovação','Documentos e normas aplicáveis.']]},
+{p:'arpro/documentos-tecnicos',t:'Documentos técnicos',f:2,v:1,a:'doc',k:'list',d:'Biblioteca com fichas, guias de moldagem e declarações do material.',s:[['Fichas técnicas','Por grade.'],['Guias de processo','Para moldadores.'],['Declarações','Ambientais e regulatórias.']]},
+
+{p:'mercados',t:'Um material, muitos mercados',m:'Mercados',f:1,a:'car',k:'hub',d:'Escolha o seu setor e veja como o ARPRO responde às necessidades da operação.',s:[]},
+{p:'mercados/automotivo',t:'Automotivo: onde a JSP construiu sua autoridade',m:'Automotivo',f:1,a:'car',k:'hub',d:'Peças e soluções em ARPRO para montadoras e sistemistas que buscam reduzir peso, proteger ocupantes e simplificar conjuntos.',s:[['Desenvolvimento conjunto','Engenharia da JSP ao lado do time do cliente, do conceito à produção.'],['Qualidade','Certificações e processos que atendem à cadeia automotiva.'],['Experiência global','Centros de desenvolvimento da JSP no Japão, na Europa, nas Américas e na Ásia.']]},
+{p:'mercados/automotivo/seguranca-dos-ocupantes',t:'Segurança dos ocupantes',f:1,v:1,a:'shield',d:'Componentes que absorvem energia de impacto dentro do veículo.',s:[['O desafio','Proteger sem somar peso.'],['Aplicações','Apoios de cabeça, proteção lateral e proteção de pernas.'],['Provas técnicas','Ensaios e dados fornecidos pela JSP.']]},
+{p:'mercados/automotivo/seguranca-de-pedestres',t:'Segurança de pedestres',f:1,v:1,a:'bumper',d:'Absorvedores para sistemas de para-choque.',s:[['O desafio','Gerenciar o impacto em pouco espaço.'],['Aplicações','Núcleos e absorvedores de para-choque.'],['Provas técnicas','Ensaios e dados fornecidos pela JSP.']]},
+{p:'mercados/automotivo/bancos',t:'Bancos',f:1,v:1,a:'seat',d:'Estruturas e preenchimentos leves para sistemas de assento.',s:[['O desafio','Reduzir massa e manter a estrutura.'],['Aplicações','Bases, encostos e elementos antissubmarino.'],['Projeto','Integração de funções em uma única peça.']]},
+{p:'mercados/automotivo/paineis-e-acabamentos',t:'Painéis e acabamentos',f:1,v:1,a:'door',d:'Suportes e núcleos para portas, painéis e consoles.',s:[['O desafio','Menos componentes, com conforto acústico.'],['Aplicações','Painéis de porta, painel de instrumentos e console.'],['Projeto','Liberdade de forma e montagem.']]},
+{p:'mercados/automotivo/compartimentos-e-ferramentas',t:'Compartimentos e porta-ferramentas',m:'Compartimentos',f:1,v:1,a:'tool',d:'Organizadores sob medida para o porta-malas e o assoalho.',s:[['O desafio','Aproveitar cada espaço do veículo.'],['Aplicações','Porta-ferramentas, kits de emergência e nivelamento de assoalho.'],['Projeto','Encaixes desenhados para cada item.']]},
+{p:'mercados/automotivo/baterias-e-eletrificados',t:'Baterias e veículos eletrificados',m:'Baterias e eletrificados',f:1,v:1,a:'batt',d:'Proteção e isolamento para sistemas de bateria.',s:[['O desafio','Proteger, isolar e aliviar peso.'],['Aplicações','Separadores, coberturas e proteção de módulos.'],['Provas técnicas','Requisitos avaliados por projeto.']]},
+{p:'mercados/automotivo/embalagens-para-autopecas',t:'Embalagens retornáveis para autopeças',m:'Embalagens para autopeças',f:2,v:1,a:'tote',d:'Berços e embalagens que protegem componentes entre fornecedor e linha de montagem.',s:[['O desafio','Evitar danos em ciclos repetidos.'],['Soluções','Berços sob medida, Totes e PalletBox.'],['Projeto','Desenho a partir da peça e do fluxo.']]},
+{p:'mercados/alimentacao',t:'Alimentação',f:1,a:'food',k:'hub',d:'Caixas reutilizáveis para quem transporta alimentos todos os dias.',s:[['Por operação','Do pequeno negócio à rede de lojas.'],['Produtos indicados','FlexBox e Totes, cada um para um tipo de rotina.'],['Cuidados de uso','Orientações de limpeza e manuseio validadas pela JSP.']]},
+{p:'mercados/alimentacao/supermercados-e-dark-stores',t:'Supermercados e dark stores',f:1,a:'shop',d:'Caixas para entregas próprias e recorrentes, da separação à porta do cliente.',s:[['A rotina','Separação, rota, entrega e retorno da caixa.'],['Como a FlexBox entra','Dobra no retorno e ocupa menos espaço.'],['Avalie na sua operação','Conte o volume e a rota para a JSP analisar.']]},
+{p:'mercados/alimentacao/restaurantes-e-delivery',t:'Restaurantes e delivery',f:2,a:'food',d:'Transporte de alimentos preparados, confeitaria, carnes e pescados.',s:[['A rotina','Uso diário e manuseio constante.'],['Produtos indicados','FlexBox e Totes por tipo de carga.'],['Dúvidas comuns','Limpeza, tamanhos e quantidades.']]},
+{p:'mercados/cadeia-fria',t:'Cadeia fria',f:1,v:1,a:'snow',d:'Soluções em ARPRO para o transporte de produtos sensíveis à temperatura.',s:[['Os pontos críticos','Onde a temperatura costuma se perder no trajeto.'],['Soluções','FlexBox e Totes conforme rota e carga.'],['Desempenho','Dados térmicos publicados somente após ensaio.']]},
+{p:'mercados/farmaceutico',t:'Farmacêutico e saúde',f:1,v:1,a:'vial',d:'Aplicações potenciais do ARPRO na distribuição de medicamentos, avaliadas caso a caso com a JSP.',s:[['Requisitos do setor','Integridade, rastreabilidade e qualificação.'],['Aplicações em avaliação','O que o material pode oferecer e o que precisa ser testado.'],['Fale com um especialista','Análise técnica antes de qualquer indicação.']]},
+{p:'mercados/logistica-industrial',t:'Logística industrial',f:1,a:'ware',k:'hub',d:'Contentores leves e reutilizáveis para armazenar e movimentar com menos esforço.',s:[['Ergonomia','Menos peso estrutural no manuseio.'],['Proteção','Material que absorve impactos do dia a dia.'],['Demonstração','Vídeos e testes que mostram a PalletBox em uso.']]},
+{p:'mercados/logistica-industrial/armazenagem-e-cds',t:'Armazenagem e centros de distribuição',m:'Armazenagem e CDs',f:2,a:'ware',d:'Organização, empilhamento e retorno de contentores no centro de distribuição.',s:[['A rotina','Recebimento, estoque e expedição.'],['Como a PalletBox entra','Dobra quando vazia e libera espaço.'],['Avalie na sua operação','Dados que a JSP precisa para analisar.']]},
+{p:'mercados/logistica-industrial/movimentacao-interna',t:'Movimentação interna',f:2,a:'fork',d:'Fluxo de peças e materiais entre estoque, linha e expedição.',s:[['A rotina','Ciclos curtos e repetidos.'],['Compatibilidade','Uso com empilhadeiras e paleteiras.'],['Avalie na sua operação','Dados que a JSP precisa para analisar.']]},
+{p:'mercados/agricultura',t:'Agricultura',f:2,v:1,a:'leaf',d:'ARPRO na produção de mudas e em outras rotinas do campo.',s:[['A rotina','Semeadura, viveiro e transporte.'],['Produto indicado','Bandejas agrícolas reutilizáveis.'],['Resultados','Casos de uso no Brasil.']]},
+{p:'mercados/outras-aplicacoes',t:'Outras aplicações',f:2,v:1,a:'gear',d:'Climatização, esporte, móveis e bens de consumo: usos do ARPRO que já existem no mundo.',s:[['Climatização','Carcaças e isolamento de equipamentos.'],['Esporte e lazer','Proteção com baixo peso.'],['Seu projeto','Uma ideia nova pode começar por aqui.']]},
+
+{p:'produtos',t:'Da matéria-prima ao produto pronto',m:'Produtos',f:1,a:'pallet',k:'prods',d:'A JSP desenvolve o material, projeta peças técnicas e fabrica soluções prontas em ARPRO.',s:[['Matéria-prima','ARPRO, o EPP da JSP.'],['Peças técnicas','Peças automotivas em ARPRO.'],['Produtos prontos em ARPRO','FlexBox, Totes, PalletBox e bandejas agrícolas.']]},
+{p:'produtos/flexbox',t:'FlexBox',f:1,a:'flex',k:'prod',d:'Caixa térmica dobrável em ARPRO, com tampa em duas metades, feita para uso recorrente.',s:[['Abre pelos dois lados','Tampa dividida ao meio, com acesso rápido.'],['Dobra no retorno','Vazia, ocupa menos espaço.'],['Feita para repetir','Pensada para ciclos de uso, não para uma entrega só.']]},
+{p:'produtos/totes',t:'Totes',f:1,a:'tote',k:'prod',d:'Linha de embalagens retornáveis em ARPRO, em diferentes dimensões, para proteger e transportar.',s:[['Vários formatos','Escolha pela carga e pelo espaço disponível.'],['Proteção','Absorve impactos no manuseio.'],['Leves e retornáveis','Fáceis de carregar e de reutilizar.']]},
+{p:'produtos/palletbox',t:'PalletBox',f:1,a:'pallet',k:'prod',d:'Contentor industrial de grande volume em ARPRO, leve, dobrável e com base para movimentação.',s:[['Base de 1.200 x 1.000 mm','Compatível com empilhadeiras e paleteiras.'],['Leve para movimentar','Menos esforço na rotina da equipe.'],['Veja em teste','Espaço para vídeos e ensaios de resistência.']]},
+{p:'produtos/bandejas-agricolas',t:'Bandejas agrícolas',f:1,v:1,a:'tray',k:'prod',d:'Bandejas reutilizáveis em ARPRO para produção de mudas.',s:[['Reutilizáveis','Pensadas para várias safras.'],['Leves','Facilitam o manuseio no viveiro.'],['Modelos','Número de células e medidas por cultura.']]},
+
+{p:'engenharia',t:'Engenharia que começa no problema do cliente',m:'Engenharia',f:1,a:'gear',k:'hub',d:'Material, projeto e processo sob a mesma responsabilidade técnica.',s:[['Entender','Aplicação, requisitos e volumes.'],['Projetar','Geometria, densidade e protótipo.'],['Validar','Ensaios e ajustes com o cliente.'],['Produzir','Fornecimento e acompanhamento.']]},
+{p:'engenharia/desenvolvimento-de-aplicacoes',t:'Desenvolvimento de aplicações',f:1,a:'cube',d:'O caminho de uma ideia até a peça em produção.',s:[['O que precisamos saber','Uso, ambiente, medidas e quantidade.'],['Etapas do projeto','Conceito, protótipo, teste e produção.'],['Quem participa','Time técnico da JSP e do cliente.']]},
+{p:'engenharia/qualidade-e-certificacoes',t:'Qualidade e certificações',f:1,v:1,a:'shield',k:'list',d:'Certificados vigentes e processos de controle da unidade brasileira.',s:[['Certificados','Documentos vigentes para consulta.'],['Controle de processo','Como a qualidade é acompanhada.'],['Ensaios','Testes realizados e laboratórios.']]},
+{p:'engenharia/pesquisa-e-inovacao-global',t:'Pesquisa e inovação global',f:2,a:'globe',d:'Os centros da JSP que desenvolvem o ARPRO e novas aplicações.',s:[['Centros de pesquisa','Japão, Alemanha e outras bases de desenvolvimento.'],['Linhas de pesquisa','Materiais, processos e reciclagem.'],['O Brasil na rede','Como a unidade local acessa esse conhecimento.']]},
+
+{p:'sustentabilidade',t:'Um compromisso da JSP no mundo todo',m:'Sustentabilidade',f:1,a:'loop',k:'hub',d:'Produtos de menor impacto, reciclagem de plásticos e ação climática estão entre as prioridades do grupo.',s:[['No produto','Menos peso, mais ciclos e material reciclável.'],['Na operação','Energia, água e resíduos na fábrica.'],['No grupo','Metas e relatórios globais.']]},
+{p:'sustentabilidade/circularidade-e-reciclagem',t:'Circularidade e reciclagem',f:1,v:1,a:'loop',d:'O que acontece com o ARPRO depois do uso.',s:[['Reutilizar','Produtos que voltam à operação.'],['Reciclar','Como o material retorna ao processo.'],['Como participar','Orientação para clientes no Brasil.']]},
+{p:'sustentabilidade/clima-energia-e-agua',t:'Clima, energia e água',f:2,v:1,a:'drop',d:'As práticas ambientais da unidade brasileira.',s:[['Energia','Fontes e eficiência.'],['Água','Tratamento e reúso no processo.'],['Emissões','Indicadores da operação.']]},
+{p:'sustentabilidade/compromissos-globais',t:'Compromissos globais',f:2,a:'globe',d:'As políticas ambientais, sociais e de governança do Grupo JSP.',s:[['Ambiental','Conservação e resposta às mudanças climáticas.'],['Social','Pessoas, segurança e diversidade.'],['Governança','Gestão, riscos e transparência.']]},
+
+{p:'a-jsp',t:'Uma empresa global, com operação no Brasil',m:'A JSP',f:1,a:'globe',k:'hub',d:'Especialista em espumas plásticas desde 1962 e desenvolvedora do ARPRO.',s:[['No Brasil','Unidade em Santo Antônio de Posse, São Paulo.'],['No mundo','Fábricas nas Américas, na Europa e na Ásia.'],['Filosofia','Contribuir com a sociedade de forma ativa e criativa.']]},
+{p:'a-jsp/historia-e-filosofia',t:'História e filosofia',f:1,a:'people',k:'time',d:'Mais de seis décadas desenvolvendo materiais.',s:[['1962','Fundação no Japão, como Japan Styrene Paper.'],['Anos 1980','Desenvolvimento do ARPRO.'],['2010','Criação da subsidiária no Brasil.'],['Hoje','ARPRO presente no automotivo e em novos mercados.']]},
+{p:'a-jsp/jsp-no-mundo',t:'JSP no mundo',f:2,a:'globe',d:'Onde a JSP produz, pesquisa e atende.',s:[['Américas','Estados Unidos, México e Brasil.'],['Europa','Alemanha, França, Itália e República Tcheca.'],['Ásia','Japão, China, Coreia, Taiwan, Índia, Singapura e Tailândia.']]},
+{p:'a-jsp/trabalhe-conosco',t:'Trabalhe conosco',f:1,a:'people',d:'Vagas abertas e banco de talentos.',s:[['Vagas','Lista de oportunidades abertas.'],['Como é trabalhar aqui','Relatos do time.'],['Envie seu currículo','Formulário para o banco de talentos.']]},
+
+{p:'conteudos',t:'Conteúdos sobre ARPRO e aplicações',m:'Conteúdos',f:1,a:'doc',k:'list',d:'Artigos do blog atual, demonstrações e materiais para quem projeta, compra e opera.',s:[['Automotivo','Como o EPP participa de um veículo mais leve.'],['Logística','O que avaliar antes de trocar um contentor.'],['Alimentação','Cuidados com caixas de uso recorrente.'],['Sustentabilidade','O caminho de volta do ARPRO.']]},
+{p:'conteudos/cases',t:'Cases',f:2,v:1,a:'cube',k:'list',d:'Projetos reais, com problema, solução e resultado.',s:[['Automotivo','Case a definir com a JSP.'],['Logística','Case a definir com a JSP.'],['Alimentação','Case a definir com a JSP.']]},
+{p:'conteudos/videos-e-demonstracoes',t:'Vídeos e demonstrações',f:2,a:'play',k:'list',d:'O material e os produtos em uso, sem atalhos.',s:[['PalletBox em teste','Resistência e movimentação.'],['FlexBox na rotina','Abrir, carregar e dobrar.'],['Especialistas','O time técnico explica.']]},
+{p:'conteudos/materiais-para-download',t:'Materiais para download',f:2,a:'doc',k:'list',d:'Catálogos e guias por mercado.',s:[['Catálogo geral','ARPRO e produtos.'],['Guia de logística','PalletBox e Totes.'],['Guia de alimentação','FlexBox e Totes.']]},
+{p:'conteudos/perguntas-frequentes',t:'Perguntas frequentes',f:2,a:'chat',d:'Respostas diretas, organizadas por assunto.',s:[['Material','ARPRO, EPP e reciclagem.'],['Produtos','Medidas, uso e limpeza.'],['Compra','Quantidades, prazos e atendimento.']]},
+
+{p:'avaliar-aplicacao',t:'Avaliar minha aplicação',f:1,a:'cube',k:'form',d:'Conte o que você precisa proteger, transportar ou produzir. O time técnico da JSP analisa e responde.',s:[['Formulário','Mercado, perfil, produto, quantidade e descrição do uso.'],['Sou moldador','Opção que separa os contatos de matéria-prima.']]},
+{p:'contato',t:'Contato',f:1,a:'chat',d:'Fale com a JSP Brasil pelo canal mais prático para você.',s:[['WhatsApp','Atendimento comercial.'],['Telefone e e-mail','Canais por área.'],['Endereço','Santo Antônio de Posse, São Paulo, com mapa.']]},
+{p:'obrigado',t:'Recebemos o seu contato',m:'Obrigado',f:1,a:'chat',k:'thanks',d:'Página de confirmação exibida depois do envio do formulário.',s:[['Próximos passos','Quem responde e em quanto tempo, a definir com a JSP.'],['Continue navegando','Links para produtos e conteúdos.']]},
+{p:'privacidade',t:'Política de privacidade',m:'Privacidade',f:1,a:'doc',k:'legal',d:'Como os dados pessoais são tratados.',s:[['Dados coletados','Quais e para quê.'],['Seus direitos','Acesso, correção e exclusão.'],['Fale com o responsável','Canal de atendimento.']]},
+{p:'cookies',t:'Política de cookies',m:'Cookies',f:1,a:'doc',k:'legal',d:'Quais cookies o site usa e como escolher.',s:[['Tipos de cookies','Necessários, análise e publicidade.'],['Suas preferências','Alterar o consentimento a qualquer momento.']]}
+];
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),id=p=>p.p.replace(/\//g,'-')||'inicio',nm=p=>p.m||p.t;
+const by=s=>P.find(p=>p.p===s),kids=s=>P.filter(p=>s&&p.p.startsWith(s+'/')&&p.p.split('/').length===s.split('/').length+1);
+const tag=p=>p.f===2?' <span class="f2">2ª fase</span>':'';
+const A=(p,c='')=>`<a class="${c}" href="#${id(p)}">${nm(p)}${tag(p)}</a>`;
+// silhuetas em 200 x 124, preenchidas com pérolas
+const c=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`,r=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}Z`,
+e=(x,y,a,b)=>`M${x-a} ${y}a${a} ${b} 0 1 0 ${2*a} 0a${a} ${b} 0 1 0 ${-2*a} 0Z`,rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),
+pol=(pts)=>'M'+pts.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+const spoke=i=>{const a=i*Math.PI/3,k=Math.cos(a),s=Math.sin(a),q=(x,y)=>[100+x*k-y*s,62+x*s+y*k];return pol([q(9,-4),q(28,-4),q(40,-17),q(46,-11),q(39,-4),q(56,-4),q(56,4),q(39,4),q(46,11),q(40,17),q(28,4),q(9,4)])};
+const gear=pol(rep(40,i=>{const a=i*Math.PI/20-.08,R=i%4<2?54:43;return `${100+R*Math.cos(a)},${62+R*Math.sin(a)};`}).split(';').filter(Boolean).map(s=>s.split(',').map(Number)));
+const S={
+car:'M10 86C8 70 18 64 38 60L64 39C72 32 82 29 98 29L118 29C134 29 142 34 152 45L164 58C184 62 192 68 191 84L189 91L176 91A17 17 0 0 0 142 91L67 91A17 17 0 0 0 33 91L14 91ZM70 57L82 44C86 40 90 38 96 38L103 38L103 57ZM109 38L118 38C128 38 134 41 140 48L148 57L109 57Z'+c(50,92,13)+c(50,92,5)+c(159,92,13)+c(159,92,5),
+flex:r(44,58,112,52)+'M44 54L14 30L20 22L54 50ZM156 54L186 30L180 22L146 50Z',
+tote:'M38 42L162 42L154 112L46 112Z'+r(82,56,36,9)+r(32,26,136,11),
+pallet:r(34,12,132,70)+r(56,20,4,54)+r(98,20,4,54)+r(140,20,4,54)+r(28,87,144,8)+r(28,99,28,13)+r(86,99,28,13)+r(144,99,28,13),
+fork:r(84,16,100,58)+r(110,24,4,42)+r(152,24,4,42)+r(78,79,112,7)+r(84,90,20,10)+r(164,90,20,10)+r(62,10,7,96)+'M10 60L30 60L36 34L54 34L58 60L58 92L10 92Z'+c(20,100,10)+c(48,100,10),
+tray:'M34 20L166 20L192 106L8 106Z'+rep(6,i=>e(50+i*20,36,7,5.5))+rep(6,i=>e(42+i*23.2,60,8.5,7))+rep(6,i=>e(33+i*26.8,87,10,8.5)),
+seat:r(66,2,30,12)+'M56 26Q56 18 66 18L98 18Q106 18 108 28L116 74L66 74ZM66 79L150 79Q164 79 161 91L158 101L72 101Q64 101 66 79Z'+r(82,106,66,8),
+bumper:'M10 54Q100 14 190 54L184 100Q100 74 16 100ZM46 62Q100 42 154 62L151 76Q100 60 49 76Z',
+door:'M20 112L20 64L72 14L170 14Q182 14 181 28L172 112ZM44 62L78 26L166 26L163 62Z'+r(128,74,30,8)+c(56,92,12),
+tool:r(14,12,172,100)+c(46,40,15)+r(74,32,94,14)+r(32,70,86,24)+c(150,82,17),
+batt:r(14,32,172,78)+r(36,18,24,10)+r(140,18,24,10)+rep(5,i=>r(26+i*31,46,24,50)),
+shield:'M100 4L158 24C158 74 136 104 100 120C64 104 42 74 42 24ZM86 82L64 60L72 52L86 66L128 34L135 43Z',
+food:'M28 86A72 66 0 0 1 172 86Z'+c(100,12,7)+r(12,92,176,11),
+shop:'M20 46L180 46L162 114L38 114Z'+rep(6,i=>r(50+i*18,58,7,42))+'M50 42Q100 -26 150 42L139 42Q100 -8 61 42Z',
+snow:rep(6,spoke)+c(100,62,7),
+vial:r(78,2,44,16)+'M84 22L116 22L116 36Q138 44 138 60L138 120L62 120L62 60Q62 44 84 36Z'+r(72,68,56,30),
+ware:'M8 48L100 6L192 48L192 116L8 116Z'+r(28,58,144,58)+r(38,90,36,26)+r(80,90,36,26)+r(122,90,36,26)+r(58,62,36,24)+r(100,62,36,24),
+leaf:'M28 98C14 34 92 4 184 8C188 94 108 128 52 104L30 120L22 112ZM50 96L146 38L149 43L55 102Z',
+globe:c(100,62,58)+e(100,62,28,58)+e(100,62,23,54)+r(42,59,158-42,5),
+gear:gear+c(100,62,20),
+loop:'M42 62A58 58 0 0 1 144 25L154 13L160 53L120 49L131 38A38 38 0 0 0 62 62ZM158 62A58 58 0 0 1 56 99L46 111L40 71L80 75L69 86A38 38 0 0 0 138 62Z',
+drop:'M100 2C132 46 148 62 148 82A48 38 0 0 1 52 82C52 62 68 46 100 2Z',
+doc:'M52 4L124 4L150 30L150 120L52 120Z'+r(66,42,70,7)+r(66,58,70,7)+r(66,74,70,7)+r(66,90,44,7),
+play:r(14,8,172,108)+'M80 34L130 62L80 90Z',
+bead:c(62,66,44)+c(140,38,30)+c(150,97,21),
+cube:'M100 4L166 34L100 64L34 34ZM30 41L96 71L96 122L30 92ZM170 41L104 71L104 122L170 92Z',
+people:c(66,38,20)+c(136,38,20)+'M26 116Q26 64 66 64Q98 64 98 116ZM104 116Q104 64 136 64Q176 64 176 116Z',
+chat:'M18 8L182 8L182 86L92 86L58 116L58 86L18 86Z'+c(66,47,8)+c(100,47,8)+c(134,47,8)};
+const spr=[['#5c6872','#10161b'],['#46525c','#0a0f13'],['#74818c','#182026']].map(([a,b])=>{const k=document.createElement('canvas');k.width=k.height=48;const g=k.getContext('2d'),q=g.createRadialGradient(17,14,1,24,24,24);q.addColorStop(0,a);q.addColorStop(.55,b);q.addColorStop(1,'#05080a');g.fillStyle=q;g.beginPath();g.arc(24,24,23.5,0,7);g.fill();return k});
+const draw=k=>{const W=k.clientWidth;if(!W)return;const D=Math.min(devicePixelRatio||1,2),L=k.dataset.loose,vw=L?236:200,ox=L?34:0,H=W*124/vw;k.width=W*D;k.height=H*D;const g=k.getContext('2d'),z=W*D/vw;g.scale(z,z);g.translate(ox,0);
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const st=W>380?2.05:2.9,pa=new Path2D(S[k.dataset.a]),t=document.createElement('canvas').getContext('2d');
+for(let y=1,j=0;y<124;y+=st*.86,j++)for(let x=-ox+(j%2)*st/2;x<200;x+=st){const X=x+(R()-.5)*st*.35,Y=y+(R()-.5)*st*.35,q=R(),s=st*(.6+R()*.12);
+if(t.isPointInPath(pa,X,Y,'evenodd'))g.drawImage(spr[q*3|0],X-s,Y-s,2*s,2*s);
+else if(L&&X<52&&Y>14&&Y<112&&q<.075*(1-(X+34)/110))g.drawImage(spr[1],X-s,Y-s,2*s,2*s)}};
+const art=(a,l)=>`<canvas data-a="${a}"${l?' data-loose="1"':''} role="img" aria-label="Ilustração provisória formada por pérolas de ARPRO" style="aspect-ratio:${l?236:200}/124"></canvas>`;
+const cv=()=>document.querySelectorAll('canvas').forEach(draw);
+
+const tile=p=>`<a class="tile" href="#${id(p)}"><div class="im">${art(p.a)}</div><h3>${nm(p)}${tag(p)}</h3><p>${p.d}</p></a>`;
+const cols=s=>`<div class="cols">${s.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`;
+const rows=s=>`<div class="rows">${s.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`;
+const band=(h,c='')=>`<section class="band ${c}"><div class="w">${h}</div></section>`;
+const cta=`<section class="cta"><div class="w"><div><h2>Tem uma aplicação em mente?</h2><p>Envie os dados da sua operação e receba uma análise do time técnico.</p></div><a class="btn lt" href="#avaliar-aplicacao">Avaliar minha aplicação</a></div></section>`;
+const made=`<section class="made"><div class="w"><p>Feito em ARPRO, o EPP desenvolvido pela JSP</p><a href="#arpro">Conhecer a tecnologia</a></div></section>`;
+const crumb=p=>{const a=p.p.split('/');return `<div class="cr"><a href="#inicio">Início</a>${a.slice(0,-1).map((_,i)=>{const q=by(a.slice(0,i+1).join('/'));return ` / <a href="#${id(q)}">${nm(q)}</a>`}).join('')} / ${nm(p)}</div>`};
+const hero=(p,c='',b='')=>`<section class="hero ${c}"><div class="w"><div>${p.p?crumb(p):''}<h1>${p.t}</h1><p>${p.d}</p>${b}</div>${art(p.a,p.k==='home')}</div></section>`;
+const sib=p=>{const k=kids(p.p.split('/').slice(0,-1).join('/')).filter(q=>q!==p);return k.length?band(`<h2>Veja também</h2><div class="rel">${k.map(q=>A(q)).join('')}</div>`):''};
+const pg=s=>s.map(x=>tile(by(x))).join('');
+const T={
+home:p=>hero(p,'home','<a class="btn lt" href="#arpro">Conhecer o ARPRO</a>')
++band(`<h2>Mercados que já contam com o ARPRO e novas frentes</h2><div class="big"><a href="#mercados-automotivo"><div>${art('seat')}</div><div><h2>Automotivo</h2><p style="margin-top:10px">${by('mercados/automotivo').d}</p></div></a><div class="side">${['alimentacao','cadeia-fria','farmaceutico','logistica-industrial'].map(x=>by('mercados/'+x)).map(q=>`<a href="#${id(q)}"><h3>${nm(q)}</h3><p>${q.d}</p></a>`).join('')}</div></div>`)
++made+band(`<h2>Produtos prontos em ARPRO</h2><div class="tiles">${pg(['produtos/flexbox','produtos/totes','produtos/palletbox','produtos/bandejas-agricolas'])}</div>`)
++band(`<h2 style="margin-bottom:30px">Por trás de cada peça</h2>${rows([['<a href="#engenharia">Engenharia</a>',by('engenharia').d],['<a href="#sustentabilidade">Sustentabilidade</a>',by('sustentabilidade').d],['<a href="#a-jsp">A JSP</a>',by('a-jsp').d]])}`,'pale')+cta,
+hub:p=>hero(p)+band(`<h2>${p.p==='mercados'?'Escolha o seu mercado':p.p==='mercados/automotivo'?'Aplicações no veículo':'Nesta seção'}</h2><div class="tiles">${(kids(p.p).length?kids(p.p):[]).map(tile).join('')}</div>`)+(p.s.length?band(cols(p.s),'pale'):'')+cta,
+page:p=>hero(p,'sky')+band(rows(p.s))+(p.p.startsWith('mercados')?made:'')+sib(p)+cta,
+prods:p=>hero(p)+band(`<h2>Matéria-prima e peças técnicas</h2><div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">${tile({...by('arpro'),m:'ARPRO, o EPP da JSP'})}${tile({...by('mercados/automotivo'),m:'Peças automotivas em ARPRO'})}</div>`)+band(`<h2>Produtos prontos em ARPRO</h2><div class="tiles">${kids('produtos').map(tile).join('')}</div>`,'pale')+cta,
+prod:p=>hero(p,'sky','<a class="btn" href="#avaliar-aplicacao">Solicitar avaliação</a>')+made+band(cols(p.s))+band(`<h2>Ficha técnica</h2><table>${['Dimensões','Volume','Peso','Densidade','Cores'].map(x=>`<tr><th>${x}</th><td>${x==='Dimensões'&&p.p.endsWith('palletbox')?'Base de 1.200 x 1.000 mm. Altura a informar pela JSP':'A informar pela JSP'}</td></tr>`).join('')}</table>`,'pale')+sib(p)+cta,
+list:p=>hero(p,'sky')+band(`<div class="tiles" style="margin-top:0">${p.s.map(x=>`<div class="tile"><div class="im">${art(p.a)}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`)+(kids(p.p).length?band(`<h2>Mais conteúdos</h2><div class="rel">${kids(p.p).map(q=>A(q)).join('')}</div>`,'pale'):sib(p))+cta,
+time:p=>hero(p,'sky')+band(rows(p.s))+sib(p)+cta,
+form:p=>hero(p,'sky')+band(`<form id="f"><label>Mercado<select id="f1"><option>Automotivo<option>Logística industrial<option>Alimentação<option>Cadeia fria<option>Farmacêutico e saúde<option>Agricultura<option>Outro</select></label><label>Perfil<select id="f2"><option>Sou indústria ou operação<option>Sou sistemista ou montadora<option>Sou moldador<option>Sou distribuidor</select></label><label>Interesse<select id="f3"><option>ARPRO como matéria-prima<option>Peça técnica<option>FlexBox<option>Totes<option>PalletBox<option>Bandejas agrícolas<option>Ainda não sei</select></label><label>Quantidade estimada<select id="f4"><option>Até 50 unidades<option>De 51 a 99 unidades<option>De 100 a 500 unidades<option>Acima de 500 unidades<option>Não se aplica</select></label><label>Nome<input id="f5" autocomplete="off"></label><label>E-mail corporativo<input id="f6" type="email" autocomplete="off"></label><label class="full">Descreva a aplicação<textarea id="f7" rows="4"></textarea></label><div class="full"><button class="btn">Enviar para análise</button><p class="note" style="margin-top:12px">Formulário de demonstração. Nada é enviado ou guardado.</p></div></form>`),
+thanks:p=>hero(p)+band(rows(p.s)+`<div class="rel">${A(by('produtos'))}${A(by('conteudos'))}</div>`),
+legal:p=>band(crumb(p)+`<h1>${p.t}</h1><p style="margin:18px 0 36px">${p.d}</p>`+rows(p.s))};
+const map=()=>{const n=f=>P.filter(p=>p.f===f).length,top=['','arpro','mercados','produtos','engenharia','sustentabilidade','a-jsp','conteudos'],rest=P.filter(p=>['avaliar-aplicacao','contato','obrigado','privacidade','cookies'].includes(p.p));
+const li=(p,l)=>`<a class="l${l}" href="#${id(p)}"><i class="dot${p.f===2?' d2':''}"></i><span>${nm(p)}</span></a>`;
+return `<section class="hero"><div class="w" style="display:block"><h1>Mapa do site</h1><div class="nums"><div><b>${n(1)}</b><span><i></i>páginas no lançamento, até 28/02/2027</span></div><div><b>${n(2)}</b><span><i class="o"></i>páginas na expansão, de abril a dezembro</span></div></div></div></section>`+band(`<p>Clique em qualquer página para abrir a versão resumida.</p><div class="map">${top.map(t=>{const p=by(t);return `<section>${li(p,1)}${kids(t).map(k=>li(k,2)+kids(k.p).map(x=>li(x,3)).join('')).join('')}</section>`}).join('')}<section>${rest.map(p=>li(p,2)).join('')}</section></div>`)};
+
+const menu=[['arpro'],['mercados'],['produtos'],['engenharia'],['sustentabilidade'],['a-jsp'],['conteudos']];
+$('#nav').innerHTML=menu.map(([k])=>{const p=by(k);let h;
+if(k==='produtos')h=`<div><div class="gt">Matéria-prima</div><a class="top" href="#arpro">ARPRO, o EPP da JSP</a></div><div><div class="gt">Peças técnicas</div><a class="top" href="#mercados-automotivo">Peças automotivas em ARPRO</a></div><div><div class="gt">Produtos prontos em ARPRO</div>${kids(k).map(q=>A(q,'top')).join('')}</div><div>${`<a href="#produtos">Ver todos os produtos</a>`}</div>`;
+else if(k==='mercados'){const s=x=>by('mercados/'+x),g=x=>`${A(s(x),'top')}${kids('mercados/'+x).map(q=>A(q)).join('')}`;h=`<div>${g('automotivo')}</div><div>${g('alimentacao')}${g('cadeia-fria')}${g('farmaceutico')}</div><div>${g('logistica-industrial')}${g('agricultura')}${g('outras-aplicacoes')}</div><div><a href="#mercados">Ver todos os mercados</a></div>`}
+else h=`<div><a class="top" href="#${id(p)}">${p.t}</a><p class="note">${p.d}</p></div><div>${kids(k).map(q=>A(q)).join('')}</div>`;
+return `<div data-k="${k}"><button aria-expanded="false">${nm(p)}</button><div class="mega"><div class="w">${h}</div></div></div>`}).join('')+'<a class="btn" style="margin-left:10px;font-size:16px;padding:0 16px" href="#avaliar-aplicacao">Avaliar minha aplicação</a>';
+$('#fg').innerHTML=`<div><a class="logo" href="#inicio">JSP<span>Brasil</span></a><p style="margin-top:16px">Santo Antônio de Posse, São Paulo</p></div>`+[['Mercados',['mercados/automotivo','mercados/alimentacao','mercados/cadeia-fria','mercados/farmaceutico','mercados/logistica-industrial']],['Produtos',['arpro','produtos/flexbox','produtos/totes','produtos/palletbox','produtos/bandejas-agricolas']],['Empresa',['a-jsp','engenharia','sustentabilidade','conteudos','a-jsp/trabalhe-conosco']],['Atendimento',['avaliar-aplicacao','contato','privacidade','cookies']]].map(([t,l])=>`<div><h3>${t}</h3>${l.map(x=>A(by(x))).join('')}</div>`).join('');
+const close=()=>document.querySelectorAll('#nav .open').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')});
+const shut=()=>{close();$('#nav').classList.remove('show');$('#burger').setAttribute('aria-expanded','false')};
+$('#nav').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]>button');if(b){const o=b.parentNode.classList.contains('open');close();if(!o){b.parentNode.classList.add('open');b.setAttribute('aria-expanded','true')}}else if(ev.target.closest('a'))shut()});
+$('#burger').onclick=()=>{const s=$('#nav').classList.toggle('show');$('#burger').setAttribute('aria-expanded',s)};
+document.addEventListener('click',ev=>{if(!ev.target.closest('header'))shut()});document.addEventListener('keydown',ev=>{if(ev.key==='Escape')shut()});
+let cur=0;
+const go=first=>{const h=location.hash.slice(1)||'inicio',i=P.findIndex(p=>id(p)===h),m=h==='mapa';shut();const p=P[i<0?0:i];if(!m)cur=i<0?0:i;
+$('#main').innerHTML=m?map():(T[p.k||'page'])(p);
+$('#where').innerHTML=m?`<b>Protótipo</b> · ${P.length} páginas`:`<b>Protótipo</b> · página ${cur+1} de ${P.length} · ${p.f===1?'Lançamento':'2ª fase'}${p.v?' · conteúdo a validar com a JSP':''}`;
+document.querySelectorAll('[data-k]').forEach(d=>d.classList.toggle('on',!m&&p.p.split('/')[0]===d.dataset.k));
+cv();if(!first){scrollTo(0,0);$('#main').focus({preventScroll:true})}
+const f=$('#f');if(f)f.onsubmit=ev=>{ev.preventDefault();location.hash='obrigado'}};
+const step=n=>location.hash=id(P[(cur+n+P.length)%P.length]);
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+addEventListener('hashchange',()=>go());let w=innerWidth,tm;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;clearTimeout(tm);tm=setTimeout(cv,150)}});
+go(true);
+}
+</script></body></html>
